@@ -1,0 +1,24 @@
+# System Configuration for NG-IDS
+data:
+  offline_path: "data/cic-ids2018/"
+  live_interface: "eth0"
+  
+model:
+  type: "hybrid" # primary, secondary, fallback, hybrid
+  lightgbm_params:
+    class_weight: "balanced"
+    n_estimators: 100
+    learning_rate: 0.1
+  lstm_window_size: 10 # 5-10 minutes equivalent
+  anomaly_contamination: 0.01
+  
+thresholds:
+  prob_malicious: 0.75
+  correlation_count: 3          # min repeated attacks from same IP to escalate
+  window_minutes: 5
+  fpr_target: 0.005
+  alert_confidence: 0.85
+
+dashboard:
+  port: 8501
+  theme: "dark"

@@ -1,0 +1,44 @@
+﻿Loading data from data/processed/processed_train.parquet...
+Training LightGBM Primary Model...
+[LightGBM] [Info] Auto-choosing col-wise multi-threading, the overhead of testing was 0.212548 seconds.
+You can set `force_col_wise=true` to remove the overhead.
+[LightGBM] [Info] Total Bins 7904
+[LightGBM] [Info] Number of data points in the train set: 1351848, number of used features: 35
+[LightGBM] [Info] Start training from score -1.609438
+[LightGBM] [Info] Start training from score -1.609438
+[LightGBM] [Info] Start training from score -1.609438
+[LightGBM] [Info] Start training from score -1.609438
+[LightGBM] [Info] Start training from score -1.609438
+[LightGBM] [Warning] No further splits with positive gain, best gain: -inf
+Evaluating Primary Model...
+
+Classification Report (Custom Threshold 0.75):
+              precision    recall  f1-score   support
+
+           0       0.97      0.95      0.96    263369
+           1       1.00      1.00      1.00     28907
+           2       1.00      1.00      1.00     29040
+           3       1.00      1.00      1.00        11
+           4       0.40      0.56      0.47     16635
+
+    accuracy                           0.94    337962
+   macro avg       0.87      0.90      0.88    337962
+weighted avg       0.95      0.94      0.94    337962
+
+Macro F1 Score: 0.8848
+Weighted F1 Score: 0.9416
+At FPR <= 0.005 -> Precision: 0.9797, Recall: 0.8508, Threshold: 0.8814
+
+Confusion Matrix:
+[[249266      3      2      0  14098]
+ [     0  28907      0      0      0]
+ [     0      0  29040      0      0]
+ [     0      0      0     11      0]
+ [  7315      0      0      0   9320]]
+Saved Primary Model.
+Pre-computing SHAP Explainer...
+Saved SHAP Explainer and background data.
+
+Training Isolation Forest Fallback Model...
+Saved Fallback Model.
+Training pipeline finished.

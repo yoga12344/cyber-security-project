@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data & Models (ignore large files)
+data/
+!data/.gitkeep
+models/*.pkl
+models/*.pt
+models/*.h5
+*.pcap
+*.csv
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Streamlit/Jupyter
+.streamlit/
+.ipynb_checkpoints/

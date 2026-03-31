@@ -1,0 +1,65 @@
+# AI-Powered Next-Gen Intrusion Detection & Response System (NG-IDS / NG-SOAR Lite)
+
+## Goal Description
+Build a complete, professional-grade prototype of an ML-based Intrusion Detection & Response System that ingests network traffic data, detects anomalies in real-time or offline using a hybrid ML approach (Supervised + Sequence + Unsupervised models), explains detections with SHAP, correlates alerts, visualizes on a dashboard, and suggests/automates simple responses.
+
+## Proposed Architecture
+
+```mermaid
+graph TD
+    subgraph Data Flow
+        A[Offline Pcap/CSV] --> C[Data Ingestion Module]
+        B[Live Zeek/Suricata Logs] --> C
+    end
+    
+    subgraph Processing & Feature Engineering
+        C --> D[Feature Extraction & Scaling]
+        D -->|30-40 CIC-like features| E[Model Inference Engine]
+    end
+
+    subgraph Hybrid ML Engine
+        E -->|Primary| F1[LightGBM/XGBoost Classifier]
+        E -->|Secondary| F2[LSTM/Transformer Sequence]
+        E -->|Fallback| F3[Isolation Forest Anomaly]
+    end
+
+    subgraph Explainability & Correlation
+        F1 --> G[SHAP/LIME Explainer]
+        F2 --> G
+        F3 --> G
+        G --> H[Alert Correlation & Aggregation]
+    end
+
+    subgraph Response & Visualization
+        H --> I[Streamlit/Flask Dashboard]
+        H --> J[Response Automator]
+        J -->|Simulated| K[iptables block / API call]
+    end
+```
+
+## Proposed Changes
+
+### [Core Structure]
+- `src/`: Source code for models, data processing, metrics.
+- `data/`: Datasets and live inputs.
+- `models/`: Trained model binaries / checkpoints.
+- `dashboard/`: UI application code.
+- `notebooks/`: Jupyter notebooks for data exploration and initial training.
+- `docs/`: Additional documentation and flow diagrams.
+
+### [File Breakdown]
+#### [NEW] `requirements.txt`(file:///c:/Cyber-security-project/requirements.txt)
+Python package dependencies.
+#### [NEW] `docker-compose.yml`(file:///c:/Cyber-security-project/docker-compose.yml)
+Compose file to run the dashboard and back-end optionally.
+#### [NEW] `README.md`(file:///c:/Cyber-security-project/README.md)
+Instructions on how to set up the system and run the prototype.
+
+## Verification Plan
+
+### Automated Tests
+- The ML models will be validated against a split of the CIC-IDS2018 dataset targeting >95% F1-score.
+- Unit tests for feature extraction boundary cases.
+
+### Manual Verification
+- A full walk-through demo showing data ingestion, real-time alert firing on the dashboard, SHAP explanation display, and a simulated blocking response triggered accurately.
